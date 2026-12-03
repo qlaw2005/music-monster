@@ -49,7 +49,7 @@ export const CLASSIC_ORIGINAL_SONGS: Song[] = [
     artist: 'Traditional Folk (原調)',
     timeSig: '2/4',
     bpm: 104,
-    lyric: '「2拍4原調：D5(16分) C5(16分) | B4 D5 G5 D5 ｜ E5 C5 A4 A4(16分) G4(16分) ｜ F4 A4 D5 A4 | B4(1拍半)」',
+    lyric: '「2拍4原調：D5(16分) C5(16分) | B4 D5 G5 D5 ｜ E5 C5 A4 A4(16分) G4(16分) ｜ F#4 A4 D5 A4 | B4(1拍半)」',
     notes: [
       { note: 'D5', label: 'D5', dur: 0.25, restBefore: 0 },
       { note: 'C5', label: 'C5', dur: 0.25, restBefore: 0 },
@@ -62,7 +62,7 @@ export const CLASSIC_ORIGINAL_SONGS: Song[] = [
       { note: 'A4', label: 'A4', dur: 0.5, restBefore: 0 },
       { note: 'A4', label: 'A4', dur: 0.25, restBefore: 0 },
       { note: 'G4', label: 'G4', dur: 0.25, restBefore: 0 },
-      { note: 'F4', label: 'F4', dur: 0.5, restBefore: 0.2 },
+      { note: 'F#4', label: 'F#4', dur: 0.5, restBefore: 0.2 },
       { note: 'A4', label: 'A4', dur: 0.5, restBefore: 0 },
       { note: 'D5', label: 'D5', dur: 0.5, restBefore: 0 },
       { note: 'A4', label: 'A4', dur: 0.5, restBefore: 0 },
