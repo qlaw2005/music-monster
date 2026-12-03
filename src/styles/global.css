@@ -81,19 +81,22 @@ button.btn-ghost {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 5px;
   padding: 6px 9px;
   background: var(--bg-card);
   border-bottom: 2.5px solid var(--border);
   flex-shrink: 0;
   z-index: 20;
+  width: 100%;
+  max-width: 100%;
 }
 
 .hud-left, .hud-right {
   display: flex;
   align-items: center;
   gap: 5px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
@@ -1179,7 +1182,8 @@ body.layout-landscape .harp-bed {
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 200;
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  text-align: center;
 }
 
 .toast-msg.show {
@@ -1201,4 +1205,103 @@ body.layout-landscape .harp-bed {
   font-weight: 900;
   box-shadow: var(--shadow);
   margin: 0 auto;
+}
+
+/* Mobile Responsive Overrides */
+@media (max-width: 600px) {
+  .top-hud {
+    padding: 5px 8px;
+    gap: 4px;
+  }
+
+  .hud-left {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .hud-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .brand-pill {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  .hud-btn, .hud-stat {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  body.layout-portrait .battle-left-col {
+    flex: 0 0 auto;
+  }
+
+  body.layout-portrait .battle-stage {
+    min-height: 185px;
+    height: auto;
+    padding: 6px 8px;
+  }
+
+  .pitch-strip {
+    padding: 4px 8px;
+    gap: 5px;
+  }
+
+  .pitch-readout {
+    min-width: 76px;
+    font-size: 11px;
+  }
+
+  body.layout-portrait .staff-panel {
+    flex: 0 0 auto;
+    overflow: visible;
+    padding: 5px 8px;
+    gap: 4px;
+  }
+
+  .lyric-row {
+    padding: 4px 7px;
+  }
+
+  .lyric-text {
+    font-size: 11px;
+  }
+
+  .lyric-actions button {
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+
+  .staff-svg-box {
+    height: 66px;
+  }
+
+  .note-pill {
+    min-width: 34px;
+    padding: 2px 5px;
+    font-size: 10.5px;
+  }
+
+  .inst-drawer {
+    padding: 5px 6px 7px;
+  }
+
+  .inst-tab {
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+
+  .piano-16-grid {
+    height: 94px;
+  }
+
+  .harp-bed {
+    height: 98px;
+  }
+
+  .p-white-key {
+    font-size: 8px;
+  }
 }
