@@ -17,6 +17,15 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
 }
 
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
 button {
   touch-action: manipulation;
   font-family: inherit;
@@ -149,7 +158,13 @@ button.btn-ghost {
 
 .start-scroll {
   flex: 1;
+  min-height: 0;
+  width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   padding: 12px 14px 24px;
   display: flex;
   flex-direction: column;
@@ -311,7 +326,9 @@ button.btn-ghost {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 body.layout-landscape .battle-wrap {
@@ -922,7 +939,11 @@ body.layout-landscape .harp-bed {
 
 .modal-body {
   padding: 11px 13px;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 9px;
