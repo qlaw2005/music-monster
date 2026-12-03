@@ -98,6 +98,7 @@ export function App() {
   const [totalScore, setTotalScore] = useState<number>(0);
   const [centsSamples, setCentsSamples] = useState<number[]>([]);
   const [highOctaveShift, setHighOctaveShift] = useState<boolean>(false);
+  const [fSharpPedal, setFSharpPedal] = useState<boolean>(false);
 
   const [micActive, setMicActive] = useState<boolean>(false);
   const [detectedNote, setDetectedNote] = useState<string>('--');
@@ -283,6 +284,8 @@ export function App() {
       }
       const maxMidi = Math.max(...parsed.map((n) => n.midi));
       setHighOctaveShift(maxMidi > 77);
+      const hasFSharp = parsed.some((n) => n.letter === 'F' && n.sharp);
+      setFSharpPedal(hasFSharp);
       window.setTimeout(resizeFxCanvas, 60);
     },
     [resizeFxCanvas]
@@ -781,12 +784,18 @@ export function App() {
         instLayout={instLayout}
         toneEngine={toneEngine}
         highOctaveShift={highOctaveShift}
+        fSharpPedal={fSharpPedal}
         targetMidi={targetMidi}
         onToggleMic={handleToggleMic}
         onPlayDemo={handlePlayDemo}
         onSkipPhrase={handleSkipPhrase}
         onSetLayout={handleSetLayout}
         onCycleTone={handleCycleTone}
+        onToggleFSharpPedal={() => {
+          const next = !fSharpPedal;
+          setFSharpPedal(next);
+          showToast(next ? '♯ 已切換 F♯ 踏板（F 鍵/弦改為 F♯）' : '♮ 已切回 F♮ 本位音');
+        }}
         onKeyPress={(midi) => {
           audioEngine.playNote(midi, 1.5, toneEngine);
           processDetectedPitch(midiToFreq(midi), true);

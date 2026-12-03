@@ -31,12 +31,14 @@ interface BattleScreenProps {
   instLayout: InstrumentLayout;
   toneEngine: ToneEngine;
   highOctaveShift: boolean;
+  fSharpPedal: boolean;
   targetMidi: number;
   onToggleMic: () => void;
   onPlayDemo: () => void;
   onSkipPhrase: () => void;
   onSetLayout: (layout: InstrumentLayout) => void;
   onCycleTone: () => void;
+  onToggleFSharpPedal: () => void;
   onKeyPress: (midi: number) => void;
 }
 
@@ -65,12 +67,14 @@ export function BattleScreen({
   instLayout,
   toneEngine,
   highOctaveShift,
+  fSharpPedal,
   targetMidi,
   onToggleMic,
   onPlayDemo,
   onSkipPhrase,
   onSetLayout,
   onCycleTone,
+  onToggleFSharpPedal,
   onKeyPress,
 }: BattleScreenProps) {
   const stageSongTitle = currentSong
@@ -124,9 +128,11 @@ export function BattleScreen({
             instLayout={instLayout}
             toneEngine={toneEngine}
             highOctaveShift={highOctaveShift}
+            fSharpPedal={fSharpPedal}
             targetMidi={targetMidi}
             onSetLayout={onSetLayout}
             onCycleTone={onCycleTone}
+            onToggleFSharpPedal={onToggleFSharpPedal}
             onKeyPress={onKeyPress}
           />
         </div>

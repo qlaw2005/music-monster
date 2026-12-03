@@ -99,9 +99,11 @@ interface InstrumentDrawerProps {
   instLayout: InstrumentLayout;
   toneEngine: ToneEngine;
   highOctaveShift: boolean;
+  fSharpPedal: boolean;
   targetMidi: number;
   onSetLayout: (layout: InstrumentLayout) => void;
   onCycleTone: () => void;
+  onToggleFSharpPedal: () => void;
   onKeyPress: (midi: number) => void;
 }
 
@@ -109,9 +111,11 @@ export function InstrumentDrawer({
   instLayout,
   toneEngine,
   highOctaveShift,
+  fSharpPedal,
   targetMidi,
   onSetLayout,
   onCycleTone,
+  onToggleFSharpPedal,
   onKeyPress,
 }: InstrumentDrawerProps) {
   const [pressedMidi, setPressedMidi] = useState<number | null>(null);
@@ -138,7 +142,21 @@ export function InstrumentDrawer({
     }
   };
 
-  const white16 = highOctaveShift ? WHITE_KEYS_HIGH16 : WHITE_KEYS_LOW;
+  const applyFSharpPedal = (keys: KeyDef[]): KeyDef[] => {
+    if (!fSharpPedal) return keys;
+    return keys.map((k) =>
+      k.name.startsWith('F') && !k.name.includes('#')
+        ? {
+            midi: k.midi + 1,
+            name: k.name.replace('F', 'F♯'),
+            sol: 'Fi',
+          }
+        : k
+    );
+  };
+
+  const base16 = highOctaveShift ? WHITE_KEYS_HIGH16 : WHITE_KEYS_LOW;
+  const white16 = applyFSharpPedal(base16);
   const white25 = highOctaveShift ? WHITE_KEYS_C4_C6 : WHITE_KEYS_LOW;
   const black25 = highOctaveShift ? BLACK_KEYS_C4_C6 : BLACK_KEYS_LOW;
 
@@ -168,7 +186,17 @@ export function InstrumentDrawer({
             🪕 音樂會豎琴
           </button>
         </div>
-        <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap' }}>
+          {instLayout !== 'piano25' && (
+            <button
+              className={`inst-tab${fSharpPedal ? ' active' : ''}`}
+              id="btnFSharpPedal"
+              title="切換 F♮ / F♯ 踏板"
+              onClick={onToggleFSharpPedal}
+            >
+              {fSharpPedal ? 'F♯ 升音' : 'F♮ 本位'}
+            </button>
+          )}
           <span id="rangeIndicatorBadge" style={{ fontSize: '10px', fontWeight: 800, color: 'var(--ink-sub)' }}>
             {highOctaveShift ? '高音音域 B3–C6' : '標準音域 E3–F5'}
           </span>
