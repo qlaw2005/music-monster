@@ -1,0 +1,48 @@
+:root {
+  --bg-main: #fff9f2;
+  --bg-card: #ffffff;
+  --bg-soft: #fff0e5;
+  --bg-accent: #ffe3ec;
+  --ink: #4a3728;
+  --ink-sub: #7c6352;
+  --border: #4a3728;
+  --primary: #ff7aa2;
+  --primary-dark: #e85a86;
+  --secondary: #72d6c9;
+  --secondary-dark: #49b6a8;
+  --gold: #ffcf56;
+  --danger: #ff6b6b;
+  --success: #52c41a;
+  --shadow: 0 4px 0 #4a3728;
+  --shadow-sm: 0 2px 0 #4a3728;
+  --stage-bg: linear-gradient(180deg, #dff6ff 0%, #fff7e8 72%, #d8f3dc 72%, #b7e4c7 100%);
+  --staff-line: #6d594a;
+  --pill-bg: #fffdf9;
+  --pill-active: #ffcf56;
+  --pill-done: #b7e4c7;
+}
+
+body.theme-cyber {
+  --bg-main: #090d16;
+  --bg-card: #131b2e;
+  --bg-soft: #1b2540;
+  --bg-accent: #28193d;
+  --ink: #f1f5f9;
+  --ink-sub: #94a3b8;
+  --border: #38bdf8;
+  --primary: #ec4899;
+  --primary-dark: #db2777;
+  --secondary: #06b6d4;
+  --secondary-dark: #0891b2;
+  --gold: #facc15;
+  --danger: #f43f5e;
+  --success: #22c55e;
+  --shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  --shadow-sm: 0 0 8px rgba(56, 189, 248, 0.28);
+  --stage-bg: radial-gradient(circle at 50% 25%, #231942 0%, #090d16 74%, #0f172a 74%, #020617 100%);
+  --staff-line: #475569;
+  --pill-bg: #1e293b;
+  --pill-active: #f59e0b;
+  --pill-done: #065f46;
+}
+
